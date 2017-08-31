@@ -24,3 +24,48 @@
 5. Ensure that you're pointing to the correct repository
 
 ![](http://content.screencast.com/users/louisleong/folders/nodejs-bot-devops/media/b12666d6-1c02-4788-a2ff-961f2d041c9a/4%20repo%20settings.PNG)
+
+6. Add the following tasks
+
+![](http://content.screencast.com/users/louisleong/folders/nodejs-bot-devops/media/b93af072-d3aa-4470-a19a-0e33d64aa418/6.%20task%20list.png)
+
+**npm install**
+
+Property | Value
+--- | --- 
+Command | install
+Working folder with package.json | src 
+
+
+**Archive files**
+
+Property | Value
+--- | --- 
+Root folder (or file) to archive | src 
+Archive type | .zip 
+Archive file to create | $(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip 
+Replace existing archive | true 
+
+**Publish Build Artifacts**
+
+Property | Value
+--- | --- 
+Root folder (or file) to archive | src 
+Path to Publish | src
+Artifact Name | drop 
+Artifact Type | Server 
+
+**Azure App Service Deploy**
+
+Property | Value
+--- | --- 
+Root folder (or file) to archive | src 
+Azure subscription | *select your subscription*
+App Service name | *select the web app to deploy to*
+Package or folder | $(Build.ArtifactStagingDirectory)/**/*.zip 
+Generate Web.config | true 
+Web.config parameters | -Handler iisnode -NodeStartFile server.js -appType node 
+ 
+7. Save and queue the build definition
+
+8. You should see your build starting, and your application should be deployed once the process is completed
